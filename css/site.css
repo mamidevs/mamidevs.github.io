@@ -64,7 +64,8 @@ a { color: inherit; text-decoration: none; }
 .ne { display: inline-block; width: 0.6em; height: 0.6em; margin-left: 0.45em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ── the scene: generated terrain behind everything, and the flow over it ── */
-.scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--ground); }
+/* Tall as the largest viewport, so a phone's toolbar sliding away does not resize the terrain. */
+.scene { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; background: var(--ground); }
 .scene picture { position: absolute; inset: -9% -5%; display: block; }
 .scene img {
   width: 100%; height: 100%; object-fit: cover; display: block;
@@ -72,7 +73,7 @@ a { color: inherit; text-decoration: none; }
   will-change: transform;
 }
 .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 11 12 / 0.42) 0%, rgb(10 11 12 / 0) 20%, rgb(10 11 12 / 0) 72%, rgb(10 11 12 / 0.5) 100%); }
-.veil::after { content: ""; position: absolute; inset: 0; background: var(--ground); opacity: calc(0.06 + var(--h, 0) * 0.2); }
+.veil::after { content: ""; position: absolute; inset: 0; background: var(--ground); opacity: calc(0.06 + var(--h, 0) * 0.2); will-change: opacity; }
 .flow { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* ── glass: smoke with a sheen from the top left ── */
@@ -322,6 +323,12 @@ a { color: inherit; text-decoration: none; }
   .js [data-r="row"] { transform: translate3d(-20px, 0, 0); filter: none; transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
   /* panels: settle forward */
   .js [data-r="panel"] { transform: translate3d(0, 34px, 0) scale(0.975); filter: none; transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+  /* on a phone nothing blurs its way in, and a glass panel only fades: moving or
+     blurring a panel would re-blur the terrain behind it on every frame of the scroll */
+  @media (max-width: 640px) {
+    .js [data-r] { filter: none; transition-property: opacity, transform; transition-duration: 0.6s; }
+    .js .glass[data-r] { transform: none; transition-property: opacity; transition-duration: 0.5s; }
+  }
   /* skills: the label fades, the chips arrive one by one */
   .js [data-r="chips"] { opacity: 1; transform: none; filter: none; transition: none; }
   .js [data-r="chips"] dt { opacity: 0; transition: opacity 0.7s var(--ease); }

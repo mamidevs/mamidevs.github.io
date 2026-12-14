@@ -37,8 +37,8 @@ HERO = {
         "Backend ve Veri Altyapısı Mühendisi · Dağıtık Crawling · Uygulamalı AI Sistemleri",
     ),
     "bio": T(
-        "I build <b>data-intensive backends</b>, <b>distributed crawling platforms</b> and <b>agent tooling</b>, at work and on my own time. I stay at the infrastructure layer, and I state what is verified and what is not.",
-        "<b>Veri yoğun backend'ler</b>, <b>dağıtık crawling platformları</b> ve <b>ajan araçları</b> kuruyorum; işte de, kendi zamanımda da. Altyapı katmanında çalışırım; neyin doğrulandığını, neyin doğrulanmadığını açıkça yazarım.",
+        "I build <b>data-intensive backends</b>, <b>crawling infrastructure</b> and <b>agent tooling</b>, at work and on my own time. I state what is verified and what is not.",
+        "<b>Veri yoğun backend'ler</b>, <b>crawling altyapısı</b> ve <b>ajan araçları</b> geliştiriyorum; hem işte hem kişisel projelerimde. Teslim ettiğim her işte neyin doğrulandığı, neyin açık kaldığı bellidir.",
     ),
     "location": T("Kocaeli, Turkey", "Kocaeli, Türkiye"),
     "open": T("Open to roles", "Tekliflere açık"),

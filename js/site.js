@@ -25,14 +25,17 @@
 
   /* 2. Scroll drives the camera over the terrain, the veil, and the pulse on the systems spine. */
   const spine = document.querySelector(".layers");
+  const shot = document.querySelector(".scene img");
+  const veil = document.querySelector(".veil");
   let ticking = false;
   const onScroll = () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
       const max = Math.max(1, root.scrollHeight - innerHeight);
-      root.style.setProperty("--p", (scrollY / max).toFixed(4));
-      root.style.setProperty("--h", Math.min(1, scrollY / (innerHeight * 0.85)).toFixed(3));
+      // Written on the two elements that read them, so the rest of the page is not restyled.
+      if (shot) shot.style.setProperty("--p", (scrollY / max).toFixed(4));
+      if (veil) veil.style.setProperty("--h", Math.min(1, scrollY / (innerHeight * 0.85)).toFixed(3));
       if (spine) {
         const box = spine.getBoundingClientRect();
         const at = (innerHeight * 0.5 - box.top) / Math.max(1, box.height);
@@ -70,7 +73,8 @@
         pointer's position in its own coordinates, lights up when the pointer is near,
         and slides its streak the opposite way, like a reflection. */
   const panes = [...document.querySelectorAll(".glass")];
-  if (!still && panes.length) {
+  const touchOnly = matchMedia("(hover: none)").matches; // no pointer to reflect, and scrolling stays cheap
+  if (!still && !touchOnly && panes.length) {
     const REACH = 150; // px around a pane in which it starts to catch the light
     let px = -9999, py = -9999, queued = false;
     const shine = () => {
@@ -154,9 +158,12 @@
     return p;
   };
   const size = () => {
+    // The canvas box, not the window: a phone's toolbar sliding away must not reset the field.
+    const cw = canvas.clientWidth, ch = canvas.clientHeight;
+    if (cw === w && ch === h) return;
     dpr = Math.min(devicePixelRatio || 1, small ? 1.25 : 1.5);
-    w = innerWidth;
-    h = innerHeight;
+    w = cw;
+    h = ch;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -210,4 +217,13 @@
   // Spend frames only while the tab is visible.
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   if (!document.hidden) start();
+  // On a phone the field rests while the page is being scrolled, so the scroll gets every frame.
+  if (small) {
+    let idle = 0;
+    addEventListener("scroll", () => {
+      stop();
+      clearTimeout(idle);
+      idle = setTimeout(() => { if (!document.hidden) start(); }, 180);
+    }, { passive: true });
+  }
 })();
